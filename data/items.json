@@ -4,6 +4,10 @@
   "d": "AC",
   "risk": "High",
   "urg": "2W",
+  "own": {
+   "en": "Identity & Access Management team",
+   "ar": "فريق إدارة الهوية والوصول"
+  },
   "tldr": {
    "en": "Multi-factor authentication is enforced for all access into the cardholder data environment (CDE), for all administrators, and for all remote access.",
    "ar": "المصادقة متعددة العوامل مفروضة على كل وصول إلى بيئة بيانات حاملي البطاقات (CDE)، ولكل المسؤولين، ولكل وصول عن بُعد."
@@ -81,6 +85,10 @@
   "d": "AC",
   "risk": "High",
   "urg": "NOW",
+  "own": {
+   "en": "Identity & Access Management team",
+   "ar": "فريق إدارة الهوية والوصول"
+  },
   "tldr": {
    "en": "Vendor default accounts are removed or have their passwords changed, every user has a unique ID, and shared/generic accounts are eliminated.",
    "ar": "الحسابات الافتراضية للموردين محذوفة أو تم تغيير كلمات مرورها، ولكل مستخدم معرّف فريد، والحسابات المشتركة أو العامة ملغاة."
@@ -152,6 +160,10 @@
   "d": "AC",
   "risk": "High",
   "urg": "2W",
+  "own": {
+   "en": "Identity & Access Management team",
+   "ar": "فريق إدارة الهوية والوصول"
+  },
   "tldr": {
    "en": "Access to card and customer data follows a defined access model: least privilege, need to know, approved by authorised personnel, and 'deny all' by default.",
    "ar": "الوصول إلى بيانات البطاقات والعملاء يتبع نموذج وصول محدداً: أقل صلاحية، والحاجة إلى المعرفة، والاعتماد من الأشخاص المخولين، و«الرفض الافتراضي للجميع»."
@@ -227,6 +239,10 @@
   "d": "AC",
   "risk": "Medium",
   "urg": "3M",
+  "own": {
+   "en": "Identity & Access Management team",
+   "ar": "فريق إدارة الهوية والوصول"
+  },
   "tldr": {
    "en": "User access is reviewed at least every six months, leavers are revoked immediately, and inactive accounts are disabled within 90 days.",
    "ar": "صلاحيات المستخدمين تُراجع كل ستة أشهر على الأقل، وتُلغى حسابات المغادرين فوراً، وتُعطَّل الحسابات غير النشطة خلال 90 يوماً."
@@ -303,6 +319,10 @@
   "d": "AC",
   "risk": "Medium",
   "urg": "3M",
+  "own": {
+   "en": "Identity & Access Management team",
+   "ar": "فريق إدارة الهوية والوصول"
+  },
   "tldr": {
    "en": "Passwords meet minimum strength, failed logins are limited, and system/application accounts are tightly controlled.",
    "ar": "كلمات المرور تستوفي الحد الأدنى من القوة، ومحاولات الدخول الفاشلة محدودة، وحسابات الأنظمة والتطبيقات تحت رقابة مشددة."
@@ -373,6 +393,10 @@
   "d": "PH",
   "risk": "Medium",
   "urg": "3M",
+  "own": {
+   "en": "Physical Security & Facilities",
+   "ar": "الأمن المادي وإدارة المرافق"
+  },
   "tldr": {
    "en": "Data centres and rooms hosting card systems have entry controls, and access to sensitive areas is monitored by cameras or access logs.",
    "ar": "مراكز البيانات والغرف التي تستضيف أنظمة البطاقات مزودة بضوابط دخول، والوصول إلى المناطق الحساسة مراقب بالكاميرات أو سجلات الدخول."
@@ -443,6 +467,10 @@
   "d": "PH",
   "risk": "High",
   "urg": "2W",
+  "own": {
+   "en": "Card & ATM Operations",
+   "ar": "عمليات البطاقات والصراف الآلي"
+  },
   "tldr": {
    "en": "Card-reading devices (branch POS terminals and ATM card readers) are inventoried, inspected regularly for skimmers and tampering, and staff are trained to spot them.",
    "ar": "أجهزة قراءة البطاقات (نقاط البيع في الفروع وقارئات أجهزة الصراف الآلي) مُحصاة وتُفحص دورياً لاكتشاف أجهزة النسخ والعبث، والموظفون مدربون على اكتشافها."
@@ -514,6 +542,10 @@
   "d": "PH",
   "risk": "Low",
   "urg": "6M",
+  "own": {
+   "en": "IT Operations (Backup & Storage)",
+   "ar": "عمليات تقنية المعلومات (النسخ الاحتياطي والتخزين)"
+  },
   "tldr": {
    "en": "Media with card data (including offline backups) is physically secured, classified, logged when it moves, and inventoried yearly.",
    "ar": "الوسائط التي تحتوي بيانات بطاقات (بما فيها النسخ الاحتياطية غير المتصلة) مؤمَّنة مادياً ومصنَّفة ويُسجَّل نقلها وتُجرد سنوياً."
@@ -537,8 +569,8 @@
    }
   ],
   "just": {
-   "en": "Lost or stolen backup media can expose an entire customer database. Rated Low because the bank's backups are encrypted (see DP-01) and stored with a vetted provider, so a lost tape is unlikely to be readable.",
-   "ar": "فقدان أو سرقة وسائط النسخ الاحتياطي قد يكشف قاعدة بيانات العملاء بالكامل. التقييم منخفض لأن النسخ مشفّرة (انظر DP-01) ومخزنة لدى مزود موثوق، فمن غير المرجح أن يكون الشريط المفقود قابلاً للقراءة."
+   "en": "Lost or stolen backup media can expose an entire customer database. Rated Low on the condition that backups are confirmed encrypted (DP-01) and stored with a vetted provider, so a lost tape would not be readable. If the client cannot confirm this, raise to High / 1–2 weeks.",
+   "ar": "فقدان أو سرقة وسائط النسخ الاحتياطي قد يكشف قاعدة بيانات العملاء بالكامل. التقييم منخفض بشرط تأكيد أن النسخ مشفّرة (DP-01) ومخزنة لدى مزود موثوق، فلا يكون الشريط المفقود قابلاً للقراءة. وإذا لم يستطع العميل تأكيد ذلك، يُرفع التقييم إلى عالٍ / خلال 1–2 أسبوع."
   },
   "refs": [
    {
@@ -580,6 +612,10 @@
   "d": "PH",
   "risk": "Medium",
   "urg": "3M",
+  "own": {
+   "en": "Facilities & Records Management",
+   "ar": "إدارة المرافق والسجلات"
+  },
   "tldr": {
    "en": "Paper and electronic media with card data is destroyed securely when no longer needed, so the data cannot be reconstructed.",
    "ar": "الوسائط الورقية والإلكترونية التي تحتوي بيانات بطاقات تُتلف بأمان عند انتهاء الحاجة إليها بحيث لا يمكن استرجاع البيانات."
@@ -644,6 +680,10 @@
   "d": "PH",
   "risk": "Low",
   "urg": "6M",
+  "own": {
+   "en": "Network Operations, with Facilities",
+   "ar": "عمليات الشبكة بالتعاون مع إدارة المرافق"
+  },
   "tldr": {
    "en": "Public network jacks are restricted, network hardware and wireless access points are physically protected, and consoles in sensitive areas are locked when unused.",
    "ar": "منافذ الشبكة في الأماكن العامة مقيدة، ومعدات الشبكة ونقاط الوصول اللاسلكي محمية مادياً، وأجهزة التحكم في المناطق الحساسة مقفلة عند عدم الاستخدام."
@@ -667,8 +707,8 @@
    }
   ],
   "just": {
-   "en": "An open network jack lets an outsider bypass the perimeter firewall. Rated Low because branch networks are already segmented from the CDE (NW-01) and use port-level controls, so a rogue device would not reach card systems.",
-   "ar": "منفذ الشبكة المفتوح يسمح لشخص خارجي بتجاوز جدار الحماية الخارجي. التقييم منخفض لأن شبكات الفروع مفصولة أصلاً عن بيئة البطاقات (NW-01)، فلن يصل جهاز دخيل إلى أنظمة البطاقات."
+   "en": "An open network jack lets an outsider bypass the perimeter firewall. Rated Low on the condition that branch networks are confirmed segmented from the CDE (NW-01) with port-level controls, so a rogue device could not reach card systems. If segmentation is not confirmed, raise to High / 1–2 weeks.",
+   "ar": "منفذ الشبكة المفتوح يسمح لشخص خارجي بتجاوز جدار الحماية الخارجي. التقييم منخفض بشرط تأكيد أن شبكات الفروع مفصولة عن بيئة البطاقات (NW-01) مع ضوابط على مستوى المنافذ، فلا يصل جهاز دخيل إلى أنظمة البطاقات. وإذا لم يتأكد الفصل، يُرفع التقييم إلى عالٍ / خلال 1–2 أسبوع."
   },
   "refs": [
    {
@@ -691,8 +731,8 @@
    },
    {
     "s": "ISO27001",
-    "c": "A.7.8 / A.7.9",
-    "t": "Equipment siting and protection / Security of assets off-premises"
+    "c": "A.7.8 / A.7.12",
+    "t": "Equipment siting and protection / Cabling security"
    },
    {
     "s": "CSF2",
@@ -710,6 +750,10 @@
   "d": "NW",
   "risk": "High",
   "urg": "2W",
+  "own": {
+   "en": "Network Security team",
+   "ar": "فريق أمن الشبكات"
+  },
   "tldr": {
    "en": "The cardholder data environment is segmented by network security controls; inbound and outbound CDE traffic is restricted to what is needed, and card databases are not reachable from the internet.",
    "ar": "بيئة بيانات حاملي البطاقات مفصولة بضوابط أمن الشبكة؛ والحركة الداخلة والخارجة منها مقصورة على الضروري، وقواعد بيانات البطاقات غير قابلة للوصول من الإنترنت."
@@ -787,6 +831,10 @@
   "d": "NW",
   "risk": "Medium",
   "urg": "3M",
+  "own": {
+   "en": "Network Security team",
+   "ar": "فريق أمن الشبكات"
+  },
   "tldr": {
    "en": "Firewall rule sets follow a configuration standard, are reviewed every six months, and accurate network and card data-flow diagrams are maintained.",
    "ar": "قواعد جدران الحماية تتبع معيار إعدادات وتُراجع كل ستة أشهر، ويتم الاحتفاظ بمخططات دقيقة للشبكة ولتدفق بيانات البطاقات."
@@ -863,6 +911,10 @@
   "d": "NW",
   "risk": "Medium",
   "urg": "3M",
+  "own": {
+   "en": "Network Security team",
+   "ar": "فريق أمن الشبكات"
+  },
   "tldr": {
    "en": "Wireless networks are separated from the CDE by firewalls, wireless vendor defaults are changed, and rogue access points are detected.",
    "ar": "الشبكات اللاسلكية مفصولة عن بيئة البطاقات بجدران حماية، والإعدادات الافتراضية للأجهزة اللاسلكية مُغيَّرة، ونقاط الوصول الدخيلة يتم اكتشافها."
@@ -929,6 +981,10 @@
   "d": "NW",
   "risk": "High",
   "urg": "2W",
+  "own": {
+   "en": "Network Security team",
+   "ar": "فريق أمن الشبكات"
+  },
   "tldr": {
    "en": "Systems are built to hardening standards: only necessary services enabled, insecure protocols removed or secured, and all non-console admin access encrypted.",
    "ar": "الأنظمة مبنية وفق معايير التحصين: تفعيل الخدمات الضرورية فقط، وإزالة البروتوكولات غير الآمنة أو تأمينها، وتشفير كل وصول إداري غير مباشر."
@@ -1005,6 +1061,10 @@
   "d": "NW",
   "risk": "High",
   "urg": "3M",
+  "own": {
+   "en": "Network Security team",
+   "ar": "فريق أمن الشبكات"
+  },
   "tldr": {
    "en": "Intrusion detection/prevention monitors traffic at the CDE perimeter and critical points, and anti-spoofing blocks forged source addresses.",
    "ar": "أنظمة كشف/منع التسلل تراقب الحركة عند حدود بيئة البطاقات والنقاط الحرجة، وضوابط مكافحة الانتحال تحظر عناوين المصدر المزيفة."
@@ -1075,6 +1135,10 @@
   "d": "AP",
   "risk": "High",
   "urg": "3M",
+  "own": {
+   "en": "Digital Banking Development",
+   "ar": "تطوير الخدمات المصرفية الرقمية"
+  },
   "tldr": {
    "en": "Internet and mobile banking software is developed securely: secure coding standards, code review, and protection against common attacks (injection, broken authentication, etc.).",
    "ar": "برمجيات الإنترنت والموبايل البنكي تُطوَّر بأمان: معايير برمجة آمنة، ومراجعة الكود، والحماية من الهجمات الشائعة (الحقن، ضعف المصادقة، إلخ)."
@@ -1140,6 +1204,10 @@
   "d": "AP",
   "risk": "High",
   "urg": "2W",
+  "own": {
+   "en": "Digital Banking, with Network Security",
+   "ar": "الخدمات المصرفية الرقمية بالتعاون مع أمن الشبكات"
+  },
   "tldr": {
    "en": "Public-facing web applications are protected by an automated solution (e.g. a web application firewall) that detects and blocks attacks continuously.",
    "ar": "تطبيقات الويب المواجهة للعامة محمية بحل آلي (مثل جدار حماية تطبيقات الويب) يكتشف الهجمات ويحظرها باستمرار."
@@ -1200,6 +1268,10 @@
   "d": "AP",
   "risk": "Medium",
   "urg": "3M",
+  "own": {
+   "en": "Digital Banking Development",
+   "ar": "تطوير الخدمات المصرفية الرقمية"
+  },
   "tldr": {
    "en": "Scripts on online payment pages are inventoried and authorised, and a tamper-detection mechanism alerts on unauthorised changes to those pages.",
    "ar": "السكربتات في صفحات الدفع الإلكتروني مُحصاة ومعتمدة، وآلية لكشف العبث تنبّه عند أي تغيير غير مصرح به في تلك الصفحات."
@@ -1260,6 +1332,10 @@
   "d": "AP",
   "risk": "Medium",
   "urg": "3M",
+  "own": {
+   "en": "Application Development & QA",
+   "ar": "تطوير التطبيقات وضمان الجودة"
+  },
   "tldr": {
    "en": "Live card numbers are never used in test environments, test data and test accounts are removed before go-live, and environments are separated.",
    "ar": "لا تُستخدم أرقام بطاقات حقيقية أبداً في بيئات الاختبار، وتُحذف بيانات وحسابات الاختبار قبل التشغيل، والبيئات منفصلة."
@@ -1320,6 +1396,10 @@
   "d": "AP",
   "risk": "High",
   "urg": "2W",
+  "own": {
+   "en": "Endpoint Security / IT Operations",
+   "ar": "أمن الأجهزة الطرفية / عمليات تقنية المعلومات"
+  },
   "tldr": {
    "en": "Anti-malware is deployed and auto-updated on all systems at risk, and automated mechanisms protect staff against phishing emails.",
    "ar": "برامج مكافحة البرمجيات الخبيثة مثبتة وتُحدَّث تلقائياً على كل الأنظمة المعرضة للخطر، وآليات آلية تحمي الموظفين من رسائل التصيد."
@@ -1391,6 +1471,10 @@
   "d": "DP",
   "risk": "High",
   "urg": "2W",
+  "own": {
+   "en": "Card Systems team (data owner)",
+   "ar": "فريق أنظمة البطاقات (مالك البيانات)"
+  },
   "tldr": {
    "en": "Card numbers (PAN) are unreadable wherever they are stored — through strong encryption, tokenization, truncation or keyed hashing.",
    "ar": "أرقام البطاقات (PAN) غير قابلة للقراءة في أي مكان تُخزن فيه، عبر التشفير القوي أو الترميز أو الاقتطاع أو التجزئة بمفتاح."
@@ -1466,13 +1550,17 @@
   "d": "DP",
   "risk": "High",
   "urg": "NOW",
+  "own": {
+   "en": "Card Issuing Operations",
+   "ar": "عمليات إصدار البطاقات"
+  },
   "tldr": {
-   "en": "Sensitive authentication data — full track data, CVV/CVC and PIN blocks — is never stored after authorization, even encrypted.",
-   "ar": "بيانات المصادقة الحساسة — بيانات الشريط الكاملة ورمز CVV/CVC وكتل الرقم السري — لا تُخزن أبداً بعد التفويض، حتى لو كانت مشفرة."
+   "en": "Sensitive authentication data — full track data, CVV/CVC and PIN blocks — is not kept after authorization. As a card issuer, the bank keeps only what a documented issuing function needs, and encrypts it.",
+   "ar": "بيانات المصادقة الحساسة — بيانات الشريط الكاملة ورمز CVV/CVC وكتل الرقم السري — لا يُحتفظ بها بعد التفويض. وبصفته مُصدِراً للبطاقات، لا يحتفظ البنك إلا بما تتطلبه وظيفة إصدار موثقة، ويشفّره."
   },
   "q": {
-   "en": "After a card transaction is authorised, is any CVV, full magnetic-stripe/chip track data or PIN block kept anywhere — databases, logs, debug files, call recordings?",
-   "ar": "بعد تفويض معاملة البطاقة، هل يُحتفظ بأي رمز CVV أو بيانات الشريط/الشريحة الكاملة أو كتلة الرقم السري في أي مكان — قواعد البيانات أو السجلات أو ملفات التصحيح أو تسجيلات المكالمات؟"
+   "en": "After a card transaction is authorised, is any CVV, full magnetic-stripe/chip track data or PIN block kept anywhere — databases, logs, debug files, call recordings? Where you keep any of it as the card issuer, what is the documented business need, and how is it encrypted and restricted?",
+   "ar": "بعد تفويض معاملة البطاقة، هل يُحتفظ بأي رمز CVV أو بيانات الشريط/الشريحة الكاملة أو كتلة الرقم السري في أي مكان — قواعد البيانات أو السجلات أو ملفات التصحيح أو تسجيلات المكالمات؟ وإذا احتفظتم بشيء منها بصفتكم مُصدِراً للبطاقات، فما الحاجة العملية الموثقة، وكيف يتم تشفيرها وتقييد الوصول إليها؟"
   },
   "actions": [
    {
@@ -1488,13 +1576,17 @@
     "ar": "التأكد من تشفير أي بيانات مصادقة حساسة محفوظة قبل التفويض وحذفها فور انتهائه."
    },
    {
-    "en": "Purge any SAD found immediately and record where it came from.",
-    "ar": "حذف أي بيانات مصادقة حساسة يتم العثور عليها فوراً وتسجيل مصدرها."
+    "en": "For SAD kept as card issuer (e.g. card personalisation or PIN management), review the documented business justification for each data element and confirm it is limited to that need, encrypted with strong cryptography and access-restricted.",
+    "ar": "بالنسبة لبيانات المصادقة الحساسة المحفوظة بصفة البنك مُصدِراً للبطاقات (مثل تخصيص البطاقات أو إدارة الأرقام السرية)، مراجعة المبرر العملي الموثق لكل عنصر بيانات، والتأكد من أنه مقصور على تلك الحاجة ومشفّر بتشفير قوي ومقيد الوصول."
+   },
+   {
+    "en": "Purge immediately any SAD found that has no documented issuing need (e.g. in logs, debug files or recordings), and record where it came from.",
+    "ar": "حذف أي بيانات مصادقة حساسة لا تستند إلى حاجة إصدار موثقة فوراً (مثل ما يوجد في السجلات أو ملفات التصحيح أو التسجيلات)، وتسجيل مصدرها."
    }
   ],
   "just": {
-   "en": "With track data or CVV, criminals can clone cards or make online purchases. There is no business reason to keep it after authorization, which is why storing it is never allowed, even encrypted. Fixing it is fast, so the urgency is immediate.",
-   "ar": "باستخدام بيانات الشريط أو رمز CVV يستطيع المجرمون استنساخ البطاقات أو الشراء عبر الإنترنت. ولا يوجد سبب عمل للاحتفاظ بها بعد التفويض، لذا يُمنع تخزينها مطلقاً حتى لو كانت مشفرة. والإصلاح سريع لذا الاستعجال فوري."
+   "en": "With track data or CVV, criminals can clone cards or make online purchases. Merchants and acquirers may never keep it after authorization, even encrypted. As a card issuer, NileCrest may keep only what a documented issuing function needs, and must encrypt and restrict it (PCI DSS 3.3.3). Unjustified copies in logs or recordings are quick to remove, so the urgency is immediate.",
+   "ar": "باستخدام بيانات الشريط أو رمز CVV يستطيع المجرمون استنساخ البطاقات أو الشراء عبر الإنترنت. ولا يجوز للتجار وجهات الاستحواذ الاحتفاظ بها بعد التفويض مطلقاً حتى لو كانت مشفرة. أما بنك نايل كريست بصفته مُصدِراً للبطاقات فلا يحتفظ إلا بما تتطلبه وظيفة إصدار موثقة، مع تشفيرها وتقييد الوصول إليها (PCI DSS 3.3.3). والنسخ غير المبررة في السجلات أو التسجيلات سريعة الإزالة، لذا الاستعجال فوري."
   },
   "refs": [
    {
@@ -1514,6 +1606,12 @@
     "c": "3.3.2",
     "p": "p. 83",
     "q": "SAD that is stored electronically prior to completion of authorization is encrypted using strong cryptography."
+   },
+   {
+    "s": "PCI",
+    "c": "3.3.3",
+    "p": "pp. 85–86",
+    "q": "Additional requirement for issuers and companies that support issuing services and store sensitive authentication data:"
    },
    {
     "s": "ISO27001",
@@ -1536,6 +1634,10 @@
   "d": "DP",
   "risk": "Medium",
   "urg": "3M",
+  "own": {
+   "en": "Card Systems & Call-Centre application owners",
+   "ar": "مالكو تطبيقات البطاقات ومركز الاتصال"
+  },
   "tldr": {
    "en": "Card numbers are masked on screens and reports (at most first six/BIN and last four digits), and remote-access sessions cannot copy PAN.",
    "ar": "أرقام البطاقات مُقنّعة على الشاشات والتقارير (بحد أقصى أول ستة أرقام/BIN وآخر أربعة)، ولا تسمح جلسات الوصول عن بُعد بنسخ أرقام البطاقات."
@@ -1596,6 +1698,10 @@
   "d": "DP",
   "risk": "Medium",
   "urg": "3M",
+  "own": {
+   "en": "Data Governance Office",
+   "ar": "مكتب حوكمة البيانات"
+  },
   "tldr": {
    "en": "Card data is kept only as long as needed under a retention and disposal policy, and there is a procedure if PAN is found where it shouldn't be.",
    "ar": "بيانات البطاقات تُحفظ فقط للمدة اللازمة وفق سياسة احتفاظ وإتلاف، ويوجد إجراء عند العثور على أرقام بطاقات في غير مكانها."
@@ -1656,6 +1762,10 @@
   "d": "DP",
   "risk": "Medium",
   "urg": "3M",
+  "own": {
+   "en": "Information Security (DLP)",
+   "ar": "أمن المعلومات (منع تسرب البيانات)"
+  },
   "tldr": {
    "en": "Customer personal and account data is protected by data leakage prevention, and card numbers are never sent in clear over email, chat or SMS.",
    "ar": "البيانات الشخصية وبيانات حسابات العملاء محمية بأنظمة منع تسرب البيانات، ولا تُرسل أرقام البطاقات أبداً بشكل مكشوف عبر البريد أو المحادثات أو الرسائل القصيرة."
@@ -1710,6 +1820,10 @@
   "d": "TR",
   "risk": "High",
   "urg": "2W",
+  "own": {
+   "en": "Network Security team",
+   "ar": "فريق أمن الشبكات"
+  },
   "tldr": {
    "en": "Card data is protected in transit over public networks with strong cryptography (TLS 1.2+), using only trusted certificates.",
    "ar": "بيانات البطاقات محمية أثناء نقلها عبر الشبكات العامة بتشفير قوي (TLS 1.2 أو أعلى)، باستخدام شهادات موثوقة فقط."
@@ -1774,6 +1888,10 @@
   "d": "TR",
   "risk": "High",
   "urg": "3M",
+  "own": {
+   "en": "Key Custodians / HSM team",
+   "ar": "أمناء المفاتيح / فريق وحدات HSM"
+  },
   "tldr": {
    "en": "Key-management procedures cover the full key lifecycle: strong generation, secure distribution and storage, scheduled changes, and retirement or destruction.",
    "ar": "إجراءات إدارة المفاتيح تغطي دورة حياة المفتاح كاملة: التوليد القوي، والتوزيع والتخزين الآمنين، والتغيير المجدول، والإلغاء أو الإتلاف."
@@ -1850,6 +1968,10 @@
   "d": "TR",
   "risk": "High",
   "urg": "3M",
+  "own": {
+   "en": "Key Custodians / HSM team",
+   "ar": "أمناء المفاتيح / فريق وحدات HSM"
+  },
   "tldr": {
    "en": "Secret keys are stored in approved forms (e.g. inside HSMs or encrypted by a key-encrypting key), in as few places as possible, with split knowledge and dual control for manual operations.",
    "ar": "المفاتيح السرية مخزنة بأشكال معتمدة (مثل داخل وحدات HSM أو مشفرة بمفتاح تشفير مفاتيح)، في أقل عدد ممكن من الأماكن، مع تقسيم المعرفة والتحكم المزدوج للعمليات اليدوية."
@@ -1926,6 +2048,10 @@
   "d": "TR",
   "risk": "Low",
   "urg": "6M",
+  "own": {
+   "en": "PKI & Certificate Management",
+   "ar": "البنية التحتية للمفاتيح العامة وإدارة الشهادات"
+  },
   "tldr": {
    "en": "An inventory of trusted keys and certificates used to protect card data in transit is maintained, so expiry and weak certificates are tracked.",
    "ar": "يتم الاحتفاظ بحصر للمفاتيح والشهادات الموثوقة المستخدمة لحماية بيانات البطاقات أثناء النقل، لمتابعة انتهاء الصلاحية والشهادات الضعيفة."
@@ -1949,8 +2075,8 @@
    }
   ],
   "just": {
-   "en": "An expired certificate causes outages; an unknown one may be weak or compromised. Rated Low because it is a tracking improvement: current certificates were found valid in TR-01, so there is no direct exposure.",
-   "ar": "الشهادة المنتهية تسبب انقطاعات، والشهادة غير المعروفة قد تكون ضعيفة أو مخترقة. التقييم منخفض لأنه تحسين في المتابعة، فالشهادات الحالية صالحة وفق TR-01، فلا يوجد تعرض مباشر."
+   "en": "An expired certificate causes outages; an unknown one may be weak or compromised. Rated Low on the condition that TR-01 confirms current certificates are valid and strong, making this a tracking improvement with no direct exposure. If TR-01 finds weak or expired certificates, raise to Medium / 1–3 months.",
+   "ar": "الشهادة المنتهية تسبب انقطاعات، والشهادة غير المعروفة قد تكون ضعيفة أو مخترقة. التقييم منخفض بشرط أن يؤكد TR-01 أن الشهادات الحالية صالحة وقوية، فيكون هذا تحسيناً في المتابعة دون تعرض مباشر. وإذا كشف TR-01 عن شهادات ضعيفة أو منتهية، يُرفع التقييم إلى متوسط / خلال 1–3 أشهر."
   },
   "refs": [
    {
@@ -1980,9 +2106,13 @@
   "d": "TR",
   "risk": "Medium",
   "urg": "3M",
+  "own": {
+   "en": "IAM team, with Application Development",
+   "ar": "فريق الهوية والوصول بالتعاون مع تطوير التطبيقات"
+  },
   "tldr": {
-   "en": "Passwords and other authentication factors are unreadable in transit and storage, and message-integrity protection uses strong cryptography.",
-   "ar": "كلمات المرور وعوامل المصادقة الأخرى غير قابلة للقراءة أثناء النقل والتخزين، وحماية سلامة الرسائل تستخدم تشفيراً قوياً."
+   "en": "Passwords and other authentication factors are made unreadable with strong cryptography, both in transit and in storage.",
+   "ar": "كلمات المرور وعوامل المصادقة الأخرى غير قابلة للقراءة بفضل تشفير قوي، أثناء النقل وأثناء التخزين."
   },
   "q": {
    "en": "Are passwords and other authentication factors always encrypted in transit and stored only as strong, salted hashes? Are any systems still using MD5, SHA-1 or DES?",
@@ -2040,6 +2170,10 @@
   "d": "MO",
   "risk": "High",
   "urg": "2W",
+  "own": {
+   "en": "Security Operations Centre (SOC)",
+   "ar": "مركز العمليات الأمنية (SOC)"
+  },
   "tldr": {
    "en": "Audit logs are enabled on all card systems and capture every access to card data, every admin action, failed logins and changes to accounts.",
    "ar": "سجلات التدقيق مفعّلة على كل أنظمة البطاقات وتسجل كل وصول لبيانات البطاقات وكل إجراء إداري ومحاولات الدخول الفاشلة والتغييرات على الحسابات."
@@ -2081,6 +2215,12 @@
    },
    {
     "s": "PCI",
+    "c": "10.2.1.5",
+    "p": "p. 243",
+    "q": "Audit logs capture all changes to identification and authentication credentials including, but not limited to:"
+   },
+   {
+    "s": "PCI",
     "c": "10.2.2",
     "p": "p. 244",
     "q": "Audit logs record the following details for each auditable event:"
@@ -2106,6 +2246,10 @@
   "d": "MO",
   "risk": "Medium",
   "urg": "3M",
+  "own": {
+   "en": "SOC, with IT Operations",
+   "ar": "مركز العمليات الأمنية بالتعاون مع عمليات تقنية المعلومات"
+  },
   "tldr": {
    "en": "Logs are protected from modification, backed up promptly, kept for at least 12 months, and all clocks are synchronised.",
    "ar": "السجلات محمية من التعديل، وتُنسخ احتياطياً بسرعة، وتُحفظ 12 شهراً على الأقل، وكل الساعات متزامنة."
@@ -2172,6 +2316,10 @@
   "d": "MO",
   "risk": "High",
   "urg": "2W",
+  "own": {
+   "en": "Security Operations Centre (SOC)",
+   "ar": "مركز العمليات الأمنية (SOC)"
+  },
   "tldr": {
    "en": "Security logs are reviewed at least daily using automated tools (SIEM); failures of critical security controls and unexpected changes to critical files raise alerts.",
    "ar": "السجلات الأمنية تُراجع يومياً على الأقل بأدوات آلية (SIEM)، وتعطل الضوابط الأمنية الحرجة والتغييرات غير المتوقعة في الملفات الحرجة تطلق تنبيهات."
@@ -2248,6 +2396,10 @@
   "d": "MO",
   "risk": "High",
   "urg": "3M",
+  "own": {
+   "en": "Business Continuity & IT Disaster Recovery",
+   "ar": "استمرارية الأعمال والتعافي من الكوارث"
+  },
   "tldr": {
    "en": "Business continuity and disaster recovery plans keep critical banking services running, and backups are protected (including offline copies) and restore-tested.",
    "ar": "خطط استمرارية الأعمال والتعافي من الكوارث تُبقي الخدمات المصرفية الحرجة تعمل، والنسخ الاحتياطية محمية (بما فيها نسخ غير متصلة) ويُختبر استرجاعها."
@@ -2311,6 +2463,10 @@
   "d": "MO",
   "risk": "High",
   "urg": "2W",
+  "own": {
+   "en": "CISO / Incident Response team (CSIRT)",
+   "ar": "رئيس أمن المعلومات / فريق الاستجابة للحوادث"
+  },
   "tldr": {
    "en": "A tested incident response plan exists, with trained 24/7 responders, coverage of security alerts, and notification of the CBE, card brands and affected parties.",
    "ar": "توجد خطة استجابة للحوادث مُختبرة، بفريق مدرب متاح على مدار الساعة، وتغطي التنبيهات الأمنية، وإبلاغ البنك المركزي وشبكات البطاقات والأطراف المتأثرة."
@@ -2356,6 +2512,12 @@
    },
    {
     "s": "PCI",
+    "c": "12.10.3",
+    "p": "p. 330",
+    "q": "Specific personnel are designated to be available on a 24/7 basis to respond to suspected or confirmed security incidents."
+   },
+   {
+    "s": "PCI",
     "c": "12.10.4 / 12.10.5",
     "p": "pp. 331–332",
     "q": "The security incident response plan includes monitoring and responding to alerts from security"
@@ -2387,6 +2549,10 @@
   "d": "RS",
   "risk": "High",
   "urg": "2W",
+  "own": {
+   "en": "Vulnerability Management, with IT Operations",
+   "ar": "إدارة الثغرات بالتعاون مع عمليات تقنية المعلومات"
+  },
   "tldr": {
    "en": "New vulnerabilities are identified from recognised sources and risk-ranked, and critical/high patches are installed within one month of release.",
    "ar": "الثغرات الجديدة تُكتشف من مصادر معترف بها وتُصنَّف حسب الخطورة، والتحديثات الحرجة/العالية تُثبت خلال شهر من صدورها."
@@ -2456,6 +2622,10 @@
   "d": "RS",
   "risk": "Medium",
   "urg": "3M",
+  "own": {
+   "en": "Vulnerability Management team",
+   "ar": "فريق إدارة الثغرات"
+  },
   "tldr": {
    "en": "Internal vulnerability scans (authenticated) run at least quarterly and after significant changes, and external scans are done by a PCI Approved Scanning Vendor.",
    "ar": "فحوص الثغرات الداخلية (الموثقة) تُجرى كل ثلاثة أشهر على الأقل وبعد التغييرات الكبيرة، والفحوص الخارجية يجريها مزود فحص معتمد من PCI."
@@ -2522,6 +2692,10 @@
   "d": "RS",
   "risk": "Low",
   "urg": "6M",
+  "own": {
+   "en": "CISO Office (security assurance)",
+   "ar": "مكتب رئيس أمن المعلومات (ضمان الأمن)"
+  },
   "tldr": {
    "en": "Internal and external penetration tests follow a defined methodology, run at least yearly, and include tests that CDE segmentation really works.",
    "ar": "اختبارات الاختراق الداخلية والخارجية تتبع منهجية محددة، وتُجرى سنوياً على الأقل، وتشمل اختبار فعالية فصل بيئة البطاقات."
@@ -2557,6 +2731,12 @@
    },
    {
     "s": "PCI",
+    "c": "11.4.2",
+    "p": "p. 277",
+    "q": "Internal penetration testing is performed:"
+   },
+   {
+    "s": "PCI",
     "c": "11.4.3",
     "p": "p. 278",
     "q": "External penetration testing is performed:"
@@ -2588,6 +2768,10 @@
   "d": "RS",
   "risk": "Medium",
   "urg": "3M",
+  "own": {
+   "en": "Vendor / Third-Party Risk Management",
+   "ar": "إدارة مخاطر الموردين والأطراف الخارجية"
+  },
   "tldr": {
    "en": "All third-party service providers that handle card data are listed, have written security agreements, and their PCI DSS compliance is monitored yearly.",
    "ar": "كل مزودي الخدمات الخارجيين الذين يتعاملون مع بيانات البطاقات مُدرجون في قائمة، ولديهم اتفاقيات أمنية مكتوبة، ويُراقب امتثالهم لـ PCI DSS سنوياً."
@@ -2658,6 +2842,10 @@
   "d": "RS",
   "risk": "Medium",
   "urg": "3M",
+  "own": {
+   "en": "Information Security Awareness, with HR",
+   "ar": "التوعية بأمن المعلومات بالتعاون مع الموارد البشرية"
+  },
   "tldr": {
    "en": "A formal security awareness programme trains all staff, including on phishing and social engineering such as fake customer or 'CEO' requests.",
    "ar": "برنامج رسمي للتوعية الأمنية يدرب جميع الموظفين، بما في ذلك على التصيد والهندسة الاجتماعية مثل طلبات العملاء أو «المدير التنفيذي» المزيفة."
