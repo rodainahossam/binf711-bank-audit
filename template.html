@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NileCrest Bank Security Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a consultant's field workbook — calm, exact, nothing decorative.
+   IDEA: the printed audit worksheet an auditor carries into the CISO's office.
+   PICTURE: the live tally — confirmed vs open, split by risk — sitting above the worksheet itself.
+   COLOUR and TYPE: white paper, ink #14110f, ultramarine #1d2bd8 for the auditor's pen; Spectral titles, Inter body, Plex Arabic.
+   LAYOUT: one 1100px column; tally band, filter strip, then domain sections of item cards. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d6170,#a3a6b8);
+--line:light-dark(#e2e4ea,#262839);--soft:light-dark(#f4f5f8,#151726);--pen:light-dark(#1d2bd8,#8d95ff);
+--hi:light-dark(#b42318,#ff8a80);--hiBg:light-dark(#fdecea,#3a1514);--md:light-dark(#9a5b00,#ffc261);--mdBg:light-dark(#fff3dc,#33270f);
+--ok:light-dark(#11703a,#6fd99b);--okBg:light-dark(#e5f5eb,#12301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-block:12px}
+.brand{flex:1 1 260px}.brand b{display:block;font-size:17px}.brand span{font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab,.lang{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lang{border-color:var(--pen);color:var(--pen);font-weight:600}
+</style>
+<header class="top"><div class="wrap">
+ <div class="brand"><b id="tTitle">NileCrest Bank — Cybersecurity Audit Checklist</b><span id="tSub">BINF 711 · Winter 2026 · Client: NileCrest Bank (fictional Egyptian commercial bank)</span></div>
+ <nav class="tabs" role="tablist" aria-label="Views">
+  <button class="tab" role="tab" id="tab-checklist" aria-selected="true" data-v="checklist">Checklist</button>
+  <button class="tab" role="tab" id="tab-report" aria-selected="false" data-v="report">Priority report</button>
+  <button class="tab" role="tab" id="tab-sources" aria-selected="false" data-v="sources">Standards &amp; scales</button>
+ </nav>
+ <button class="lang" id="langBtn" lang="ar">العربية</button>
+</div></header>
+
+<style>
+.tally{padding:28px 0 20px;border-bottom:1px solid var(--line)}
+.tally .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.kpi{border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:8.5em}.kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.1}.kpi span{font-size:13px;color:var(--mute)}.kpi.h b{color:var(--hi)}.kpi.m b{color:var(--md)}
+.big{font-family:Spectral,Georgia,serif;font-size:clamp(44px,7vw,72px);line-height:1;font-weight:600}
+html[lang=ar] .big{font-family:"IBM Plex Sans Arabic",sans-serif}
+.big small{font-size:.38em;color:var(--mute);font-weight:500}
+.lede{color:var(--mute);margin:8px 0 0;max-width:46ch}
+.meters{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.mbar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;display:flex}
+.mbar i{display:block;height:100%}
+.mrow .n{text-align:end;font-variant-numeric:tabular-nums;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:4px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px;background:var(--c)}
+@media(max-width:760px){.tally .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="tally" id="tally"><div class="wrap">
+ <div><div class="big" id="bigNum">0<small> / 40</small></div><p class="lede" id="bigLede">items confirmed compliant with the client. Completed items hide from the worksheet; everything else flows into the priority report.</p><div class="kpis" id="kpis"></div></div>
+ <div><div class="meters" id="meters"></div><div class="legend" id="legend"></div></div>
+</div></section>
+
+<style>
+.view{display:none}.view.on{display:block}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.filters input[type=search],.filters select{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--bg);font-size:16px}
+.filters input[type=search]{flex:1 1 220px}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--pen)}
+.dom{padding:26px 0 6px}
+.dom h2{font-size:clamp(24px,3vw,30px)}
+.dom .dsub{color:var(--mute);font-size:14px;margin:4px 0 12px}
+.empty{padding:40px 0;color:var(--mute);text-align:center}
+</style>
+<main>
+<section class="view on" id="v-checklist"><div class="wrap">
+ <div class="filters">
+  <input type="search" id="fq" placeholder="Search items, controls, keywords…" aria-label="Search">
+  <select id="fd" aria-label="Domain"></select>
+  <select id="fr" aria-label="Risk"></select>
+  <select id="fu" aria-label="Urgency"></select>
+  <label class="chk"><input type="checkbox" id="fc"> <span id="lShowDone">Show completed</span></label>
+ </div>
+ <div id="list"></div>
+</div></section>
+
+<style>
+.card{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--bg)}
+.card.done{opacity:.6}
+.chead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;padding:14px 16px;align-items:start}
+.cid{font-weight:700;font-variant-numeric:tabular-nums;font-size:14px;color:var(--pen);padding-top:2px;white-space:nowrap}
+.ctl{font-weight:500}
+.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.bdg{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.r-High{background:var(--hiBg);color:var(--hi)}.r-Medium{background:var(--mdBg);color:var(--md)}.r-Low{background:var(--soft);color:var(--mute)}
+.u{background:var(--soft);color:var(--ink)}.u-NOW{background:var(--hi);color:var(--bg)}
+.own{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.status{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px}
+.st{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
+.st[aria-pressed=true][data-s=c]{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.st[aria-pressed=true][data-s=p]{background:var(--md);border-color:var(--md);color:var(--bg)}
+.st[aria-pressed=true][data-s=n]{background:var(--hi);border-color:var(--hi);color:var(--bg)}
+.st[aria-pressed=true][data-s=u]{background:var(--soft);border-color:var(--ink)}
+details.body{border-top:1px solid var(--line)}
+details.body>summary{cursor:pointer;padding:10px 16px;font-size:14px;color:var(--pen);font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}
+details.body>summary::-webkit-details-marker{display:none}
+details.body>summary::before{content:"▸";margin-inline-end:8px;transition:transform .15s}
+details.body[open]>summary::before{transform:rotate(90deg)}
+html[dir=rtl] details.body>summary::before{content:"◂"}
+html[dir=rtl] details.body[open]>summary::before{transform:rotate(-90deg)}
+.inner{padding:0 16px 16px;display:grid;gap:14px}
+.lbl{font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.qbox{background:var(--soft);border-inline-start:4px solid var(--pen);padding:12px 14px;border-radius:6px;font-size:17px}
+.acts{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.acts label{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;cursor:pointer;border-radius:6px}
+.acts label:hover{background:var(--soft)}
+.acts input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--ok)}
+.acts .x{text-decoration:line-through;color:var(--mute)}
+.enh{font-size:11.5px;font-weight:700;color:var(--pen);border:1px solid var(--pen);border-radius:4px;padding:0 5px;margin-inline-end:6px}
+.refs{display:flex;flex-wrap:wrap;gap:6px}
+.ref{min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--pen);background:var(--bg);color:var(--pen);cursor:pointer;font-size:13.5px;font-weight:500;text-align:start}
+.ref:hover{background:var(--pen);color:var(--bg)}
+.course{font-size:14px;color:var(--mute)}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);font-size:16px;resize:vertical}
+@media(max-width:600px){.top{position:static}.chead{grid-template-columns:auto minmax(0,1fr)}.badges{grid-column:1/3;justify-content:flex-start}.status{grid-column:1/3}}
+</style>
+
+<style>
+.rep-head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;padding:22px 0 12px;border-bottom:1px solid var(--line)}
+.rep-head h2{font-size:clamp(26px,3.4vw,36px)}
+.rep-head p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-weight:600}
+.btn.alt{background:var(--bg);color:var(--ink)}
+.band{margin-top:22px}
+.band h3{font-size:22px;display:flex;gap:10px;align-items:baseline}
+.band h3 small{font-family:Inter,sans-serif;font-size:14px;color:var(--mute);font-weight:500}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14.5px}
+th,td{text-align:start;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--mute);font-weight:700}
+td.rk{font-variant-numeric:tabular-nums;color:var(--mute);width:2.5em}
+td ul{margin:4px 0 0;padding-inline-start:18px;color:var(--mute)}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:92vw;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;display:none;gap:12px;align-items:center;z-index:20;font-size:15px}
+.toast.on{display:flex}.toast button{background:none;border:1px solid var(--bg);color:var(--bg);border-radius:6px;min-height:36px;padding:0 10px;cursor:pointer}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:600;color:var(--mute)}}
+@media print{.top,.filters,.btns,.tally,.toast{display:none!important}.view{display:none!important}#v-report{display:block!important}body{font-size:12px}}
+</style>
+<section class="view" id="v-report"><div class="wrap">
+ <div class="rep-head">
+  <div><h2 id="repTitle">Prioritised remediation roadmap</h2><p id="repLede">Every item not confirmed compliant, ordered by urgency, then risk. Open action items are listed under each finding.</p></div>
+  <div class="btns">
+   <label class="chk"><input type="checkbox" id="incNA" checked> <span id="lIncNA">Include items not yet assessed</span></label>
+   <button class="btn alt" id="cpTxt">Copy as text</button>
+   <button class="btn alt" id="cpCsv">Copy as CSV</button>
+   <button class="btn" id="prBtn" hidden>Print / PDF</button>
+  </div>
+ </div>
+ <div id="report"></div>
+</div></section>
+
+<style>
+.src{padding-block:22px 40px;display:grid;gap:22px}
+.src h2{font-size:clamp(26px,3.4vw,34px)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.scard{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.scard b{display:block;margin-bottom:4px}.scard p{margin:6px 0;font-size:14.5px;color:var(--mute)}
+.scard a{color:var(--pen);font-weight:600;overflow-wrap:anywhere}
+.scale td:first-child{white-space:nowrap;font-weight:600}
+</style>
+<section class="view" id="v-sources"><div class="wrap src" id="srcBody"></div></section>
+</main>
+
+<style>
+dialog{border:1px solid var(--line);border-radius:14px;padding:0;max-width:min(620px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(10 12 30/.45)}
+.dlg{padding:20px 22px;display:grid;gap:10px}
+.dlg h3{font-size:22px}
+.dlg .code{font-weight:700;color:var(--pen)}
+.dlg blockquote{margin:0;padding:12px 14px;background:var(--soft);border-inline-start:4px solid var(--pen);border-radius:6px;font-family:Spectral,Georgia,serif;font-size:17px}
+.dlg .meta{font-size:14px;color:var(--mute)}
+.dlg a{color:var(--pen);font-weight:600;overflow-wrap:anywhere}
+.dlg .close{justify-self:end}
+</style>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dlg" id="dlgBody"></div></dialog>
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
+
+<script>
+const SOURCES=/*SOURCES*/;
+const ITEMS=/*ITEMS*/;
+</script>
+<script>
+{
+const DOM={AC:{en:"Access Control & Identity Management",ar:"التحكم في الوصول وإدارة الهوية",o:"A"},
+PH:{en:"Physical Security, ATMs & Media",ar:"الأمن المادي وأجهزة الصراف الآلي والوسائط",o:"A"},
+NW:{en:"Network Security & CDE Segmentation",ar:"أمن الشبكة وفصل بيئة بيانات البطاقات",o:"B"},
+AP:{en:"Digital Channels, Applications & Endpoints",ar:"القنوات الرقمية والتطبيقات والأجهزة الطرفية",o:"B"},
+DP:{en:"Cardholder & Customer Data Protection",ar:"حماية بيانات حاملي البطاقات والعملاء",o:"C"},
+TR:{en:"Cryptography, Keys & Data in Transit",ar:"التشفير وإدارة المفاتيح والبيانات أثناء النقل",o:"C"},
+MO:{en:"Logging, Monitoring, Incident Response & Recovery",ar:"السجلات والمراقبة والاستجابة للحوادث والتعافي",o:"D"},
+RS:{en:"Vulnerability Management, Third Parties & Awareness",ar:"إدارة الثغرات والأطراف الخارجية والتوعية",o:"D"}};
+const URG={NOW:{r:0,en:"Immediate (≤ 72 hours)",ar:"فوري (خلال 72 ساعة)",s:{en:"Immediate",ar:"فوري"}},
+"2W":{r:1,en:"High — within 1–2 weeks",ar:"عالٍ — خلال 1–2 أسبوع",s:{en:"1–2 weeks",ar:"1–2 أسبوع"}},
+"3M":{r:2,en:"Medium — within 1–3 months",ar:"متوسط — خلال 1–3 أشهر",s:{en:"1–3 months",ar:"1–3 أشهر"}},
+"6M":{r:3,en:"Low — within 3–6 months",ar:"منخفض — خلال 3–6 أشهر",s:{en:"3–6 months",ar:"3–6 أشهر"}}};
+const RISK={High:{r:0,en:"High",ar:"عالٍ"},Medium:{r:1,en:"Medium",ar:"متوسط"},Low:{r:2,en:"Low",ar:"منخفض"}};
+const ST={u:{en:"Not assessed",ar:"لم يُقيَّم"},c:{en:"Compliant",ar:"ممتثل"},p:{en:"Partially met",ar:"ممتثل جزئياً"},n:{en:"Not met",ar:"غير ممتثل"}};
+const T={
+en:{title:"NileCrest Bank — Cybersecurity Audit Checklist",sub:"BINF 711 · Winter 2026 · Client: NileCrest Bank (fictional Egyptian commercial bank)",
+tabs:["Checklist","Priority report","Standards & scales"],lang:"العربية",
+lede:"items confirmed compliant with the client. Completed items hide from the worksheet; everything else flows into the priority report.",
+search:"Search items, controls, keywords…",allD:"All domains",allR:"All risk levels",allU:"All urgencies",showDone:"Show completed",
+details:"Audit details, actions & standards",q:"Audit question — ask the client",acts:"Associated action items",just:"Justification",refs:"Standard & control (click for source text)",
+course:"Course link",notes:"Client response / evidence notes",notesPh:"Record what the client said or showed…",owner:"Owner",enh:"Enhancement",
+empty:"No items match these filters.",doneMsg:"marked compliant and hidden.",undo:"Undo",items:"items",open:"open",
+repTitle:"Prioritised remediation roadmap",repLede:"Every item not confirmed compliant, ordered by urgency, then risk. Open action items are listed under each finding.",
+incNA:"Include items not yet assessed",cpTxt:"Copy as text",cpCsv:"Copy as CSV",copied:"Copied to clipboard.",cpFail:"Copy was blocked — select the table and copy manually.",
+print:"Print / PDF",rank:"#",item:"Finding",risk:"Risk",urg:"Urgency",status:"Status",openActs:"Open actions",none:"Nothing unresolved — every item is confirmed compliant.",
+srcT:"Standards referenced",scaleT:"Rating scales",riskT:"Risk / severity",urgT:"Urgency (remediation timeline)",
+riskDef:{High:"Exploitation is likely and would cause a card or customer data breach, direct financial loss, or CBE/card-scheme sanctions.",Medium:"Exploitation is possible; impact is significant but limited in scope or contained by other controls.",Low:"Exploitation is unlikely or impact is minor."},
+howT:"How to read a citation",how:"Each chip names the standard and the exact control, e.g. “PCI DSS v4.0.1 · 8.4.2, p. 200” means requirement 8.4.2 on page 200 of the v4.0.1 PDF; “ISO/IEC 27001:2022 · A.8.5” means Annex A control 8.5. Click a chip to see the original wording and open the source.",
+teamT:"Team & ownership",team:"Domains are split two per auditor (8 items… 10 items each, 40 total). Edit the member names in the data file.",
+orig:"Original text (English)",open2:"Open source document",page:"Page",clause:"Clause",close:"Close",member:"Member",reset:"Reset session",resetSure:"Tap again to confirm reset",
+statusCounts:"Status by domain",kH:"High-risk items open",kM:"Medium-risk items open",kL:"Low-risk items open",kA:"Open action items",lc:"Compliant",lp:"Partially met",ln:"Not met",lu:"Not assessed"},
+ar:{title:"بنك نايل كريست — قائمة تدقيق الأمن السيبراني",sub:"BINF 711 · شتاء 2026 · العميل: بنك نايل كريست (بنك تجاري مصري افتراضي)",
+tabs:["قائمة التدقيق","تقرير الأولويات","المعايير والمقاييس"],lang:"English",
+lede:"بنداً تم تأكيد امتثالها مع العميل. البنود المكتملة تختفي من القائمة، وكل ما تبقى ينتقل إلى تقرير الأولويات.",
+search:"ابحث في البنود والضوابط والكلمات…",allD:"كل المجالات",allR:"كل مستويات الخطورة",allU:"كل درجات الاستعجال",showDone:"إظهار المكتمل",
+details:"تفاصيل التدقيق والإجراءات والمعايير",q:"سؤال التدقيق — يُطرح على العميل",acts:"الإجراءات المرتبطة",just:"المبرر",refs:"المعيار والضابط (اضغط لعرض النص الأصلي)",
+course:"الربط بالمقرر",notes:"رد العميل / ملاحظات الأدلة",notesPh:"سجّل ما قاله العميل أو قدّمه…",owner:"المسؤول",enh:"تحسين",
+empty:"لا توجد بنود مطابقة لهذه الفلاتر.",doneMsg:"تم تعليمه كممتثل وإخفاؤه.",undo:"تراجع",items:"بنود",open:"مفتوح",
+repTitle:"خارطة طريق المعالجة حسب الأولوية",repLede:"كل بند لم يُؤكَّد امتثاله، مرتباً حسب الاستعجال ثم الخطورة، مع الإجراءات المفتوحة تحت كل ملاحظة.",
+incNA:"تضمين البنود التي لم تُقيَّم بعد",cpTxt:"نسخ كنص",cpCsv:"نسخ بصيغة CSV",copied:"تم النسخ.",cpFail:"تم منع النسخ — حدد الجدول وانسخه يدوياً.",
+print:"طباعة / PDF",rank:"#",item:"الملاحظة",risk:"الخطورة",urg:"الاستعجال",status:"الحالة",openActs:"الإجراءات المفتوحة",none:"لا يوجد شيء معلّق — كل البنود ممتثلة.",
+srcT:"المعايير المرجعية",scaleT:"مقاييس التقييم",riskT:"الخطورة",urgT:"الاستعجال (الإطار الزمني للمعالجة)",
+riskDef:{High:"الاستغلال مرجح وقد يسبب تسرباً لبيانات البطاقات أو العملاء أو خسارة مالية مباشرة أو عقوبات من البنك المركزي أو شبكات البطاقات.",Medium:"الاستغلال ممكن، والأثر كبير لكنه محدود النطاق أو تحتويه ضوابط أخرى.",Low:"الاستغلال غير مرجح أو الأثر طفيف."},
+howT:"كيف تُقرأ الإحالة",how:"كل شارة تذكر المعيار والضابط بدقة، فمثلاً «PCI DSS v4.0.1 · 8.4.2, p. 200» تعني المتطلب 8.4.2 في الصفحة 200 من الإصدار 4.0.1، و«ISO/IEC 27001:2022 · A.8.5» تعني الضابط 8.5 في الملحق A. اضغط على الشارة لعرض النص الأصلي وفتح المصدر.",
+teamT:"الفريق وتوزيع المسؤوليات",team:"كل مدقق مسؤول عن مجالين (10 بنود لكل عضو، 40 بنداً إجمالاً). عدّل أسماء الأعضاء في ملف البيانات.",
+orig:"النص الأصلي (بالإنجليزية)",open2:"فتح المستند المصدر",page:"الصفحة",clause:"البند",close:"إغلاق",member:"العضو",reset:"إعادة ضبط الجلسة",resetSure:"اضغط مرة أخرى للتأكيد",
+statusCounts:"الحالة حسب المجال",kH:"بنود عالية الخطورة مفتوحة",kM:"بنود متوسطة الخطورة مفتوحة",kL:"بنود منخفضة الخطورة مفتوحة",kA:"إجراءات مفتوحة",lc:"ممتثل",lp:"ممتثل جزئياً",ln:"غير ممتثل",lu:"لم يُقيَّم"}};
+const TEAM={A:"Jana Arfeen",B:"Karim Zohdy",C:"Nour ElKady",D:"Rodaina Hossam"};
+
+const KEY="nilecrest-audit-v1";
+let S={lang:"en",st:{},acts:{},notes:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const L=()=>S.lang, t=k=>T[L()][k], tx=o=>o[L()]||o.en;
+const stOf=id=>S.st[id]||"u";
+const actDone=(id,i)=>!!(S.acts[id]&&S.acts[id][i]);
+const refLabel=r=>`${SOURCES[r.s].short} · ${r.c}`;
+
+function applyLang(){
+ const ar=L()==="ar";document.documentElement.lang=ar?"ar":"en";document.documentElement.dir=ar?"rtl":"ltr";
+ $("tTitle").textContent=t("title");$("tSub").textContent=t("sub");$("langBtn").textContent=t("lang");$("langBtn").lang=ar?"en":"ar";
+ document.querySelectorAll(".tab").forEach((b,i)=>b.textContent=t("tabs")[i]);
+ $("bigLede").textContent=t("lede");$("fq").placeholder=t("search");$("lShowDone").textContent=t("showDone");
+ $("repTitle").textContent=t("repTitle");$("repLede").textContent=t("repLede");$("lIncNA").textContent=t("incNA");
+ $("cpTxt").textContent=t("cpTxt");$("cpCsv").textContent=t("cpCsv");$("prBtn").textContent=t("print");$("toastUndo").textContent=t("undo");
+ const keep=[$("fd").value,$("fr").value,$("fu").value];
+ $("fd").innerHTML=`<option value="">${esc(t("allD"))}</option>`+Object.keys(DOM).map(k=>`<option value="${k}">${esc(tx(DOM[k]))}</option>`).join("");
+ $("fr").innerHTML=`<option value="">${esc(t("allR"))}</option>`+Object.keys(RISK).map(k=>`<option value="${k}">${esc(tx(RISK[k]))}</option>`).join("");
+ $("fu").innerHTML=`<option value="">${esc(t("allU"))}</option>`+Object.keys(URG).map(k=>`<option value="${k}">${esc(tx(URG[k]))}</option>`).join("");
+ [$("fd").value,$("fr").value,$("fu").value]=keep;
+ renderAll();
+}
+
+function renderTally(){
+ const done=ITEMS.filter(i=>stOf(i.id)==="c").length;
+ $("bigNum").innerHTML=`${done}<small> / ${ITEMS.length}</small>`;
+ const C={c:"var(--ok)",p:"var(--md)",n:"var(--hi)",u:"var(--line)"};
+ $("meters").innerHTML=Object.keys(DOM).map(k=>{const its=ITEMS.filter(i=>i.d===k);const cnt={c:0,p:0,n:0,u:0};its.forEach(i=>cnt[stOf(i.id)]++);
+  return `<div class="mrow"><span>${esc(tx(DOM[k]))}</span><div class="mbar" role="img" aria-label="${cnt.c}/${its.length}">${["c","p","n","u"].map(s=>cnt[s]?`<i style="width:${cnt[s]/its.length*100}%;background:${C[s]}"></i>`:"").join("")}</div><span class="n">${cnt.c}/${its.length}</span></div>`}).join("");
+ const open=ITEMS.filter(i=>stOf(i.id)!=="c"),oa=open.reduce((s,i)=>s+i.actions.filter((a,n)=>!actDone(i.id,n)).length,0);
+ $("kpis").innerHTML=`<div class="kpi h"><b>${open.filter(i=>i.risk==="High").length}</b><span>${esc(t("kH"))}</span></div><div class="kpi m"><b>${open.filter(i=>i.risk==="Medium").length}</b><span>${esc(t("kM"))}</span></div><div class="kpi"><b>${open.filter(i=>i.risk==="Low").length}</b><span>${esc(t("kL"))}</span></div><div class="kpi"><b>${oa}</b><span>${esc(t("kA"))}</span></div>`;
+ $("legend").innerHTML=["c","p","n","u"].map(s=>`<span style="--c:${C[s]}">${esc(t("l"+s))}</span>`).join("");
+}
+
+function card(i){
+ const s=stOf(i.id);const D=DOM[i.d];
+ return `<article class="card${s==="c"?" done":""}" id="c-${i.id}">
+ <div class="chead"><span class="cid">${i.id}</span><span class="ctl">${esc(tx(i.tldr))}</span>
+ <span class="badges"><span class="bdg r-${i.risk}" title="${esc(t("risk"))}">${esc(t("risk"))}: ${esc(tx(RISK[i.risk]))}</span><span class="bdg u u-${i.urg}" title="${esc(tx(URG[i.urg]))}">${esc(tx(URG[i.urg].s))}</span><span class="bdg own">${esc(TEAM[D.o])}</span></span>
+ <div class="status" role="group" aria-label="${esc(t("status"))}">${["u","c","p","n"].map(k=>`<button class="st" data-id="${i.id}" data-s="${k}" aria-pressed="${s===k}">${esc(tx(ST[k]))}</button>`).join("")}</div></div>
+ <details class="body" data-id="${i.id}"><summary>${esc(t("details"))}</summary><div class="inner">
+  <div><div class="lbl">${esc(t("q"))}</div><div class="qbox">${esc(tx(i.q))}</div></div>
+  <div><div class="lbl">${esc(t("acts"))}</div><ul class="acts">${i.actions.map((a,n)=>{const d=actDone(i.id,n);return `<li><label><input type="checkbox" data-id="${i.id}" data-a="${n}" ${d?"checked":""}><span class="${d?"x":""}">${a.enh?`<span class="enh">${esc(t("enh"))}</span>`:""}${esc(tx(a).replace(/^Enhancement:\s*/,"").replace(/^تحسين:\s*/,""))}</span></label></li>`}).join("")}</ul></div>
+  <div><div class="lbl">${esc(t("just"))}</div><div>${esc(tx(i.just))}</div></div>
+  <div><div class="lbl">${esc(t("refs"))}</div><div class="refs">${i.refs.map((r,n)=>`<button class="ref" data-id="${i.id}" data-r="${n}" title="${esc(r.q||r.t||"")}">${esc(refLabel(r))}${r.p?`, ${esc(r.p)}`:""}</button>`).join("")}</div></div>
+  <div class="course"><b>${esc(t("course"))}:</b> ${esc(tx(i.course))}</div>
+  <div><div class="lbl"><label for="n-${i.id}">${esc(t("notes"))}</label></div><textarea id="n-${i.id}" data-id="${i.id}" placeholder="${esc(t("notesPh"))}">${esc(S.notes[i.id]||"")}</textarea></div>
+ </div></details></article>`;
+}
+
+const openSet=new Set();
+function renderList(){
+ const q=$("fq").value.trim().toLowerCase(),fd=$("fd").value,fr=$("fr").value,fu=$("fu").value,show=$("fc").checked;
+ const hit=i=>(!fd||i.d===fd)&&(!fr||i.risk===fr)&&(!fu||i.urg===fu)&&(show||stOf(i.id)!=="c")&&
+  (!q||[i.id,i.tldr.en,i.tldr.ar,i.q.en,i.q.ar,i.just.en,i.just.ar,...i.refs.map(r=>refLabel(r)+" "+(r.q||"")+" "+(r.t||"")),...i.actions.map(a=>a.en+" "+a.ar)].join(" ").toLowerCase().includes(q));
+ let html="";
+ for(const k of Object.keys(DOM)){const its=ITEMS.filter(i=>i.d===k&&hit(i));if(!its.length)continue;
+  const all=ITEMS.filter(i=>i.d===k),open=all.filter(i=>stOf(i.id)!=="c").length;
+  html+=`<section class="dom"><h2>${esc(tx(DOM[k]))}</h2><p class="dsub">${esc(t("owner"))}: ${esc(TEAM[DOM[k].o])} · ${all.length} ${esc(t("items"))} · ${open} ${esc(t("open"))}</p>${its.map(card).join("")}</section>`}
+ $("list").innerHTML=html||`<p class="empty">${esc(t("empty"))}</p>`;
+ openSet.forEach(id=>{const d=document.querySelector(`details[data-id="${id}"]`);if(d)d.open=true});
+}
+
+function prioritized(){
+ const inc=$("incNA").checked;const SR={n:0,p:1,u:2};
+ return ITEMS.filter(i=>{const s=stOf(i.id);return s!=="c"&&(inc||s!=="u")})
+  .sort((a,b)=>URG[a.urg].r-URG[b.urg].r||RISK[a.risk].r-RISK[b.risk].r||SR[stOf(a.id)]-SR[stOf(b.id)]||a.id.localeCompare(b.id));
+}
+function renderReport(){
+ const list=prioritized();
+ if(!list.length){$("report").innerHTML=`<p class="empty">${esc(t("none"))}</p>`;return}
+ let n=0,html="";
+ for(const u of Object.keys(URG)){const g=list.filter(i=>i.urg===u);if(!g.length)continue;
+  html+=`<div class="band"><h3>${esc(tx(URG[u]))} <small>${g.length} ${esc(t("items"))}</small></h3><table class="stack"><thead><tr><th>${esc(t("rank"))}</th><th>${esc(t("item"))}</th><th>${esc(t("risk"))}</th><th>${esc(t("status"))}</th><th>${esc(t("owner"))}</th></tr></thead><tbody>${g.map(i=>{n++;const open=i.actions.filter((a,k)=>!actDone(i.id,k));
+   return `<tr><td class="rk">${n}</td><td><b>${i.id}</b> — ${esc(tx(i.tldr))}${open.length?`<ul>${open.map(a=>`<li>${esc(tx(a))}</li>`).join("")}</ul>`:""}</td><td><span class="bdg r-${i.risk}">${esc(tx(RISK[i.risk]))}</span></td><td>${esc(tx(ST[stOf(i.id)]))}</td><td>${esc(TEAM[DOM[i.d].o])}</td></tr>`}).join("")}</tbody></table></div>`}
+ $("report").innerHTML=html;
+}
+function reportText(csv){
+ const list=prioritized();
+ if(csv){const q=v=>`"${String(v).replace(/"/g,'""')}"`;
+  return [["Rank","ID","Domain","Finding","Risk","Urgency","Status","Open action items","Standards"].map(q).join(","),
+   ...list.map((i,k)=>[k+1,i.id,tx(DOM[i.d]),tx(i.tldr),tx(RISK[i.risk]),tx(URG[i.urg]),tx(ST[stOf(i.id)]),i.actions.filter((a,n)=>!actDone(i.id,n)).map(a=>tx(a)).join(" | "),i.refs.map(r=>refLabel(r)).join("; ")].map(q).join(","))].join("\n")}
+ let out=`${t("repTitle")} — ${t("title")}\n`,k=0;
+ for(const u of Object.keys(URG)){const g=list.filter(i=>i.urg===u);if(!g.length)continue;out+=`\n== ${tx(URG[u])} ==\n`;
+  g.forEach(i=>{k++;out+=`${k}. [${i.id}] ${tx(i.tldr)} (${t("risk")}: ${tx(RISK[i.risk])}; ${t("status")}: ${tx(ST[stOf(i.id)])})\n`;i.actions.forEach((a,n)=>{if(!actDone(i.id,n))out+=`   - ${tx(a)}\n`})})}
+ return out;
+}
+
+function renderSources(){
+ const sc=Object.values(SOURCES).map(s=>`<div class="scard"><b>${esc(s.short)}</b><p>${esc(s.full)}</p><p>${esc(s.note)}</p><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>${s.url2?`<br><a href="${esc(s.url2)}" target="_blank" rel="noopener">${esc(s.url2)}</a>`:""}</div>`).join("");
+ $("srcBody").innerHTML=`<div><h2>${esc(t("srcT"))}</h2></div><div class="sgrid">${sc}</div>
+ <div><h2>${esc(t("howT"))}</h2><p>${esc(t("how"))}</p></div>
+ <div><h2>${esc(t("scaleT"))}</h2>
+ <table class="scale stack"><thead><tr><th>${esc(t("riskT"))}</th><th></th></tr></thead><tbody>${Object.keys(RISK).map(k=>`<tr><td>${esc(tx(RISK[k]))}</td><td>${esc(t("riskDef")[k])}</td></tr>`).join("")}</tbody></table>
+ <table class="scale stack" style="margin-top:14px"><thead><tr><th>${esc(t("urgT"))}</th><th></th></tr></thead><tbody>${Object.keys(URG).map(k=>`<tr><td>${esc(tx(URG[k].s))}</td><td>${esc(tx(URG[k]))}</td></tr>`).join("")}</tbody></table></div>
+ <div><h2>${esc(t("teamT"))}</h2><p>${Object.keys(TEAM).map(m=>`<b>${esc(TEAM[m])}</b>: ${Object.keys(DOM).filter(k=>DOM[k].o===m).map(k=>esc(tx(DOM[k]))).join(" + ")}`).join("<br>")}</p>
+ <button class="btn alt" id="resetBtn">${esc(t("reset"))}</button></div>`;
+}
+
+function renderAll(){renderTally();renderList();renderReport();renderSources()}
+
+let undoT=null,last=null;
+function toast(msg,undo){$("toastMsg").textContent=msg;$("toastUndo").hidden=!undo;$("toast").classList.add("on");clearTimeout(undoT);undoT=setTimeout(()=>$("toast").classList.remove("on"),5000)}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.classList.contains("st")){const id=b.dataset.id,s=b.dataset.s,prev=stOf(id);S.st[id]=s;save();last={id,prev};renderTally();renderList();renderReport();
+  if(s==="c"&&!$("fc").checked)toast(`${id} ${t("doneMsg")}`,true);return}
+ if(b.classList.contains("ref")){const i=ITEMS.find(x=>x.id===b.dataset.id),r=i.refs[+b.dataset.r],src=SOURCES[r.s];
+  $("dlgBody").innerHTML=`<h3 id="dlgT">${esc(src.short)} · <span class="code">${esc(r.c)}</span></h3>${r.t?`<div class="meta">${esc(t("clause"))}: <b>${esc(r.t)}</b></div>`:""}${r.q?`<div class="meta">${esc(t("orig"))}</div><blockquote lang="en" dir="ltr">“${esc(r.q)}”</blockquote>`:""}<div class="meta">${esc(src.full)}${r.p?` · ${esc(t("page"))}: ${esc(r.p)}`:""}</div><div class="meta">${esc(src.note)}</div><a href="${esc(r.u||src.url)}" target="_blank" rel="noopener">${esc(t("open2"))} ↗</a><button class="btn alt close" id="dlgClose">${esc(t("close"))}</button>`;
+  try{$("dlg").showModal()}catch(err){$("dlg").setAttribute("open","")}return}
+ if(b.id==="dlgClose"){$("dlg").close();return}
+ if(b.classList.contains("tab")){document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.v));
+  if(location.hash!=="#"+b.dataset.v)history.replaceState(null,"","#"+b.dataset.v);return}
+ if(b.id==="langBtn"){S.lang=L()==="en"?"ar":"en";save();applyLang();return}
+ if(b.id==="toastUndo"&&last){S.st[last.id]=last.prev;save();last=null;$("toast").classList.remove("on");renderTally();renderList();renderReport();return}
+ if(b.id==="cpTxt"||b.id==="cpCsv"){const txt=reportText(b.id==="cpCsv");try{navigator.clipboard.writeText(txt).then(()=>toast(t("copied")),()=>toast(t("cpFail")))}catch(err){toast(t("cpFail"))}return}
+ if(b.id==="prBtn"){try{window.print()}catch(err){}return}
+ if(b.id==="resetBtn"){if(b.dataset.sure){S={lang:S.lang,st:{},acts:{},notes:{}};save();openSet.clear();renderAll()}else{b.dataset.sure="1";b.textContent=t("resetSure")}return}
+});
+document.addEventListener("change",e=>{
+ const el=e.target;
+ if(el.matches(".acts input")){const id=el.dataset.id;S.acts[id]=S.acts[id]||{};S.acts[id][el.dataset.a]=el.checked;save();el.nextElementSibling.classList.toggle("x",el.checked);renderReport();renderTally();return}
+ if(["fd","fr","fu","fc"].includes(el.id))renderList();
+ if(el.id==="incNA")renderReport();
+});
+document.addEventListener("input",e=>{const el=e.target;if(el.id==="fq")renderList();if(el.matches("textarea[data-id]")){S.notes[el.dataset.id]=el.value;save()}});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.body")){d.open?openSet.add(d.dataset.id):openSet.delete(d.dataset.id)}},true);
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+if(window.self===window.top)$("prBtn").hidden=false;
+const route=()=>{const v=location.hash.slice(1);const b=document.querySelector(`.tab[data-v="${v}"]`);if(b)b.click()};
+window.addEventListener("hashchange",route);
+applyLang();route();
+}
+</script>
+</body>
+</html>

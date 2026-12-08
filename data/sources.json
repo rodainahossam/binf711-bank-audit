@@ -1,0 +1,28 @@
+{
+  "PCI": {
+    "short": "PCI DSS v4.0.1",
+    "full": "Payment Card Industry Data Security Standard: Requirements and Testing Procedures, Version 4.0.1 (June 2024), PCI Security Standards Council",
+    "url": "https://www.pcisecuritystandards.org/document_library/",
+    "url2": "https://www.middlebury.edu/sites/default/files/2025-01/PCI-DSS-v4_0_1.pdf",
+    "note": "The global security standard for any organisation that stores, processes or transmits payment card data. Citations give the requirement number (e.g. 8.4.2) and the page of the v4.0.1 PDF. Quotes are the opening words of the Defined Approach Requirement. The official copy is free from the PCI SSC Document Library (requires accepting the licence); the second link is a public mirror of the same PDF."
+  },
+  "ISO27001": {
+    "short": "ISO/IEC 27001:2022",
+    "full": "ISO/IEC 27001:2022 — Information security, cybersecurity and privacy protection — Information security management systems — Requirements (Annex A controls; detailed in ISO/IEC 27002:2022)",
+    "url": "https://www.iso.org/standard/82875.html",
+    "note": "Annex A lists 93 controls in four themes: 5 Organizational, 6 People, 7 Physical, 8 Technological. The standard is paid, so it is cited by control number and title only."
+  },
+  "CSF2": {
+    "short": "NIST CSF 2.0",
+    "full": "NIST Cybersecurity Framework 2.0 — Core (Functions, Categories, Subcategories)",
+    "url": "https://www.nist.gov/document/nist-csf-20-core-withdrawn-csf-11-elements",
+    "note": "Subcategory text is quoted verbatim from the CSF 2.0 Core."
+  },
+  "CBE": {
+    "short": "CBE EG-FinCSF",
+    "full": "Central Bank of Egypt — Egyptian Financial Cybersecurity Framework (EG-FinCSF v1.0, 2021; v2.0 launched December 2026)",
+    "url": "https://www.cbe.org.eg/",
+    "url2": "https://dailynewsegypt.com/2026/12/06/cbe-launches-second-version-of-egyptian-financial-cybersecurity-framework/",
+    "note": "Mandatory for banks regulated by the CBE. The full text is distributed only to supervised institutions, so it is referenced at framework level, without clause numbers."
+  }
+}
